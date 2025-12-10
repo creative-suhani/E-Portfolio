@@ -1,0 +1,502 @@
+/* =========================================
+   1. ETHEREAL VARIABLES & RESET
+   ========================================= */
+:root {
+  /* Colors - Soft & Dreamy */
+  --primary-hue: 280;
+  --color-main: hsl(var(--primary-hue), 40%, 40%); /* Deep Purple */
+  --color-accent: #ff9a9e; /* Soft Pink */
+  --color-highlight: #fad0c4; /* Peach */
+  
+  /* Text */
+  --text-body: #5e4b56;
+  --text-heading: #2d1b2e;
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-shine: linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.1) 100%);
+  --soft-shadow: 0 20px 60px -10px rgba(186, 85, 211, 0.15);
+  
+  /* Physics */
+  --ease-dreamy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-flow: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(255, 166, 158, 0.3) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(134, 168, 231, 0.3) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(145, 234, 228, 0.3) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(255, 182, 193, 0.3) 0px, transparent 50%);
+  background-attachment: fixed;
+  background-size: 200% 200%;
+  animation: auraFlow 15s ease infinite;
+  color: var(--text-body);
+  overflow-x: hidden;
+  line-height: 1.8;
+}
+
+@keyframes auraFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
+
+/* =========================================
+   2. FLOATING NAVIGATION
+   ========================================= */
+nav {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  background: rgba(255 182 193 / 0.3); /* soft pink translucent */
+  backdrop-filter: blur(12px) saturate(140%);
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  box-shadow:
+    0 4px 12px rgba(255 105 180 / 0.3),
+    0 0 15px rgba(186 85 211 / 0.25);
+  border: 1px solid rgba(255 105 180 / 0.5);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+}
+
+nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  color: #b955d3; /* royal lavender */
+  text-decoration: none;
+  border-radius: 9999px;
+  transition: 
+    color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+  font-weight: 600;
+}
+
+nav a[aria-current="page"],
+nav a:hover {
+  background: linear-gradient(90deg, #f69acb, #bb55d4);
+  color: white;
+  box-shadow:
+    0 4px 20px rgba(246,154,203,0.6),
+    0 0 10px rgba(187,85,212,0.8);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 920px) {
+  nav {
+    left: 10px;
+    transform: none;
+    padding: 0.5rem 0.8rem;
+  }
+  nav ul {
+    gap: 0.6rem;
+  }
+}
+
+/* =========================================
+   3. HERO TYPOGRAPHY
+   ========================================= */
+.work-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12rem 2rem 6rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 8rem;
+  position: relative;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-heading);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(45deg, #2d1b2e, #8e44ad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: floatTitle 6s ease-in-out infinite;
+}
+
+@keyframes floatTitle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: var(--text-body);
+  max-width: 550px;
+  margin: 0 auto;
+  opacity: 0.8;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   4. SECTIONS (Glass Cards)
+   ========================================= */
+.work-section {
+  background: var(--glass-bg);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-radius: 40px;
+  padding: 5rem;
+  margin-bottom: 6rem;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--soft-shadow);
+  position: relative;
+}
+
+.work-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 100%;
+  background: var(--glass-shine);
+  border-radius: 40px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: var(--text-heading);
+  margin-bottom: 4rem;
+  text-align: center;
+  position: relative;
+}
+
+.section-title::after {
+  content: '✦';
+  display: block;
+  font-size: 1.5rem;
+  color: var(--color-accent);
+  margin-top: 1rem;
+  opacity: 0.6;
+}
+
+/* =========================================
+   5. GRIDS & PDF
+   ========================================= */
+.branding-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.pdf-embed-container {
+  width: 100%;
+  height: 600px;
+  border-radius: 20px;
+  border: 6px solid #fff;
+  outline: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  background: #fff;
+  overflow: hidden;
+  position: relative;
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  overflow: hidden;
+}
+
+.poster-container img {
+  width: 100%;
+  border-radius: 20px;
+  border: 6px solid #fff;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+/* =========================================
+   6. GALLERIES
+   ========================================= */
+/* =========================================
+   6. GALLERIES (Alignment Fix)
+   ========================================= */
+.gallery-grid, .movie-grid, .magazine-grid {
+  display: flex;         /* Use Flexbox for robust centering */
+  flex-wrap: wrap;       /* Allow items to wrap on smaller screens */
+  justify-content: center; /* Center the items horizontally */
+  gap: 3rem;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.03); 
+  transition: transform 0.6s var(--ease-dreamy), box-shadow 0.6s var(--ease-dreamy);
+  cursor: pointer;
+}
+
+/* Define item base sizes and aspect ratios */
+.gallery-grid .gallery-item {
+  flex: 0 1 320px; /* Base width for gallery items */
+  aspect-ratio: 1/1;
+}
+.movie-grid .gallery-item {
+  flex: 0 1 280px; /* Base width for movie posters */
+  aspect-ratio: 2/3;
+}
+.magazine-grid .gallery-item {
+  flex: 0 1 350px; /* Base width for magazine layouts */
+  aspect-ratio: 4/3;
+}
+
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fafafa;
+  display: block;
+  transition: transform 1.2s var(--ease-dreamy);
+}
+
+.gallery-item:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 30px 60px rgba(186, 85, 211, 0.15);
+}
+
+.gallery-item:hover img { transform: scale(1.12); }
+
+
+/* 
+   7. CAPTIONS (IMPROVED TEXT DESIGN) 
+*/
+.gallery-caption {
+  position: absolute;
+  inset: 0;
+  /* More opaque white for better text contrast */
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2.5rem; /* More padding */
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.gallery-item:hover .gallery-caption { opacity: 1; }
+
+.caption-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  /* Use Brand Purple for Pop */
+  color: #b955d3; 
+  font-weight: 600;
+  font-style: normal; /* Removed italic for better readability */
+  margin-bottom: 0.5rem;
+  transform: translateY(20px);
+  transition: transform 0.6s var(--ease-dreamy);
+}
+
+.caption-desc {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  /* Darker gray for high contrast */
+  color: #4a4a4a; 
+  line-height: 1.6;
+  font-weight: 500;
+  transform: translateY(20px);
+  transition: transform 0.6s var(--ease-dreamy) 0.1s;
+}
+
+/* Decorative line */
+.caption-title::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: #ffb6c1; /* Soft pink underline */
+  margin: 10px auto 0;
+}
+
+.gallery-item:hover .caption-title,
+.gallery-item:hover .caption-desc { transform: translateY(0); }
+
+/* =========================================
+   8. PHOTO RETOUCHING (Fixed Sizing)
+   ========================================= */
+.comparison-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
+  /* Constrain the container so images don't get huge */
+  max-width: 900px; 
+  margin: 0 auto;
+}
+
+.comp-image {
+  /* Allow shrinking, constrain growing */
+  flex: 0 1 45%; 
+  max-width: 400px; /* Hard limit on image size */
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  transition: transform 0.5s var(--ease-dreamy);
+}
+
+.comp-image img {
+  width: 100%;
+  display: block;
+  border: 8px solid #fff; 
+  border-radius: 20px;
+}
+
+.comp-image:hover {
+  transform: translateY(-5px);
+  z-index: 2;
+}
+
+.comp-label {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0.5rem 1.5rem;
+  border-radius: 50px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-main);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  pointer-events: none;
+}
+
+.branding-desc, .retouch-desc {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #7a6a75;
+  margin-top: 2rem;
+  text-align: center;
+  width: 100%;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  padding-top: 2rem;
+}
+
+.branding-desc::before, .retouch-desc::before {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  margin: 0 auto 1.5rem;
+}
+
+/* =========================================
+   9. BUTTONS (Restored Original Style)
+   ========================================= */
+.btn-container { margin-top: 6rem; text-align: center; }
+
+.btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  /* RESTORED GRADIENT */
+  background: linear-gradient(135deg, #ff69b4, #ffb6c1);
+  color: white;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.5px;
+  box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn:hover {
+  /* Gold/Pink Hover */
+  background: linear-gradient(135deg, #ffd700, #ff69b4);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 182, 193, 0.7);
+}
+
+@media (max-width: 900px) {
+  .work-container { padding-top: 10rem; }
+  h1 { font-size: 3.5rem; }
+  .branding-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .comparison-container { flex-direction: column; align-items: center; }
+  .comp-image { max-width: 100%; width: 100%; }
+  .work-section { padding: 2.5rem; }
+}
+
+.reveal { opacity: 0; transform: translateY(50px); transition: all 1.2s var(--ease-dreamy); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* =========================================
+   NEW: Section Intro Text Styling
+   ========================================= */
+.section-title + p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.15rem;       /* Slightly larger than body text */
+  font-weight: 500;         /* Medium weight for emphasis */
+  color: var(--color-main); /* Use the brand purple/dark color */
+  line-height: 1.7;
+  max-width: 800px;
+  margin-bottom: 3rem;      /* More space before the grid starts */
+  opacity: 0.9;
+  letter-spacing: 0.3px;
+  /* Optional: Add a subtle border to the left for a magazine look */
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1.5rem;
+}
+
+/* Mobile adjustment */
+@media (max-width: 768px) {
+  .section-title + p {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    padding-left: 1rem;
+  }
+}
